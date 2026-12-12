@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나무결 공방 — 제작과정</title>
+<style>
+  :root{
+    --wood-dark:#4a3426; --wood:#8b5e3c; --wood-light:#d9b38c;
+    --paper:#faf6f0; --card:#fff; --ink:#2b2320; --muted:#7a6a5e; --line:#e8ddd0;
+    --serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65}
+  a{color:var(--wood)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header.top{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--wood-dark);text-decoration:none}
+  nav a{margin-left:20px;text-decoration:none;color:var(--ink);font-size:15px}
+  nav a:hover{color:var(--wood)}
+
+  .hero{padding:64px 0 40px}
+  .hero .eyebrow{color:var(--wood);font-weight:600;letter-spacing:.08em;font-size:13px}
+  .hero h1{font-family:var(--serif);font-size:clamp(28px,5vw,44px);line-height:1.25;margin:8px 0 14px;color:var(--wood-dark)}
+  .hero p{max-width:600px;color:var(--muted);margin:0}
+
+  .tabs{display:flex;gap:8px;margin:32px 0 8px;flex-wrap:wrap}
+  .tab{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);
+       padding:10px 18px 10px 12px;border-radius:999px;font:inherit;font-size:16px;cursor:pointer;color:var(--ink)}
+  .tab svg{width:30px;height:30px}
+  .tab[aria-selected="true"]{background:var(--wood-dark);color:#fff;border-color:var(--wood-dark)}
+  .tab[aria-selected="true"] svg{stroke:#fff}
+  .tab:focus-visible{outline:3px solid var(--wood-light);outline-offset:2px}
+
+  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 32px}
+  .summary div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .summary b{display:block;font-size:13px;color:var(--muted);font-weight:500}
+  .summary span{font-family:var(--serif);font-size:20px;color:var(--wood-dark)}
+
+  ol.steps{list-style:none;margin:0;padding:0;position:relative}
+  ol.steps::before{content:"";position:absolute;left:27px;top:10px;bottom:10px;width:2px;background:var(--line)}
+  .step{display:grid;grid-template-columns:56px 1fr 200px;gap:20px;align-items:start;margin-bottom:22px;position:relative}
+  .num{width:56px;height:56px;border-radius:50%;background:var(--card);border:2px solid var(--wood);
+       display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:var(--wood-dark);z-index:1}
+  .body{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .body h3{margin:0 0 4px;font-family:var(--serif);font-size:19px;color:var(--wood-dark)}
+  .body .time{font-size:13px;color:var(--wood);font-weight:600}
+  .body p{margin:8px 0 0}
+  .body ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+  .photo-slot{aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#efe4d6,#e3d2bd);
+       display:grid;place-items:center;overflow:hidden;position:relative}
+  .photo-slot svg{width:56px;height:56px;stroke:var(--wood)}
+  .photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  section.info{padding:48px 0;border-top:1px solid var(--line);margin-top:24px}
+  section.info h2{font-family:var(--serif);color:var(--wood-dark);margin:0 0 18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid3 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .grid3 h4{margin:0 0 8px;color:var(--wood)}
+  .grid3 ul{margin:0;padding-left:18px;font-size:14px}
+
+  .contact{background:var(--wood-dark);color:#f3e9dc;border-radius:18px;padding:32px;display:flex;
+       justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .contact h2{color:#fff;margin:0 0 6px}
+  .contact p{margin:0;color:#d9c7b3}
+  .btn{background:var(--wood-light);color:var(--wood-dark);text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700}
+  footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
+
+  @media (max-width:760px){
+    nav{display:none}
+    .step{grid-template-columns:44px 1fr}
+    .num{width:44px;height:44px;font-size:17px}
+    ol.steps::before{left:21px}
+    .photo-slot{grid-column:2;aspect-ratio:16/9}
+    .summary,.grid3{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">나무결 공방</a>
+    <nav aria-label="주 메뉴">
+      <a href="#process">제작과정</a>
+      <a href="#materials">자재·공구</a>
+      <a href="#contact">주문 문의</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">HANDMADE FURNITURE PROCESS</div>
+    <h1>한 그루 나무가<br>매일 쓰는 가구가 되기까지</h1>
+    <p>설계부터 마감까지, 책상·의자·책장이 공방에서 어떤 과정을 거쳐 완성되는지 단계별로 소개합니다.</p>
+  </section>
+
+  <section id="process" aria-label="제작과정">
+    <div class="tabs" role="tablist" aria-label="가구 선택" id="tabs"></div>
+    <div class="summary" id="summary"></div>
+    <div role="tabpanel" id="panel" tabindex="0">
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="info" id="materials">
+    <h2>사용하는 자재와 공구</h2>
+    <div class="grid3">
+      <div><h4>목재</h4><ul><li>오크 — 단단하고 결이 뚜렷함</li><li>월넛 — 짙은 색, 고급스러운 질감</li><li>애쉬 — 밝고 탄성이 좋아 의자에 적합</li></ul></div>
+      <div><h4>주요 공구</h4><ul><li>테이블쏘 · 밴드쏘</li><li>수압대패 · 자동대패</li><li>라우터 · 끌 · 클램프</li><li>랜덤오비탈 샌더</li></ul></div>
+      <div><h4>마감재</h4><ul><li>하드왁스오일 (책상 상판)</li><li>천연오일 (의자)</li><li>수성 우레탄 (책장)</li></ul></div>
+    </div>
+  </section>
+
+  <section class="info" id="contact" style="border-top:0">
+    <div class="contact">
+      <div>
+        <h2>맞춤 가구 주문 문의</h2>
+        <p>공간 치수와 원하는 목재를 알려주시면 도면과 견적을 보내드립니다.</p>
+      </div>
+      <!-- 실제 연락처로 바꾸세요 -->
+      <a class="btn" href="mailto:hello@example.com">문의하기</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 나무결 공방 · 사진 자리에 images/[단계ID].jpg 파일을 넣으면 실제 사진으로 바뀝니다.</footer>
+
+<script>
+/* ── 아이콘 (stroke 기반 SVG path) ─────────────────── */
+const ICON = {
+  desk:   '<path d="M3 9h18M5 9v11M19 9v11M5 14h14"/>',
+  chair:  '<path d="M7 3v10M7 13h10v8M7 13v8M17 13V9M7 9h10"/>',
+  shelf:  '<path d="M5 3h14v18H5zM5 9h14M5 15h14M8 4.5v3M10 4.5v3M13 10.5v3"/>',
+  design: '<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>',
+  wood:   '<ellipse cx="7" cy="12" rx="3" ry="6"/><path d="M7 6h11a3 6 0 0 1 0 12H7"/><ellipse cx="7" cy="12" rx="1" ry="2"/>',
+  cut:    '<circle cx="12" cy="12" r="7"/><path d="M12 5v14M5 12h14M2 12h3M19 12h3"/>',
+  joint:  '<path d="M3 8h8v3h3V8h7v8H3zM11 11h3v5h-3z"/>',
+  carve:  '<path d="M4 16c4-8 12-8 16 0M8 20h8"/>',
+  sand:   '<rect x="4" y="9" width="16" height="7" rx="2"/><path d="M8 9V6h8v3M4 19h16"/>',
+  build:  '<path d="M4 7h10v4H4zM14 9h6M7 11v9M11 11v9"/>',
+  panel:  '<rect x="4" y="4" width="16" height="16"/><path d="M8 4v16M12 4v16M16 4v16"/>',
+  finish: '<path d="M6 3h8v5H6zM10 8v4M7 12h6l-1 9H8z"/>'
+};
+const svg = (k, label) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${label}">${ICON[k]}</svg>`;
+
+/* ── 공정 데이터: 문구는 여기서만 수정 ──────────────── */
+const PROCESS = {
+  desk: {
+    name: '책상', icon: 'desk', wood: '오크', days: '약 2주', steps_note: '7단계',
+    steps: [
+      { id:'desk-1', icon:'design', title:'상담·설계', time:'1~2일',
+        text:'놓일 공간과 쓰임새를 듣고 치수를 정합니다. 높이 720~750mm, 깊이 600~800mm를 기준으로 무릎 공간까지 확인한 뒤 도면을 그립니다.',
+        points:['평면·측면·상세 도면','재단 목록 작성'] },
+      { id:'desk-2', icon:'wood', title:'목재 선별·상판 집성', time:'1일',
+        text:'함수율 8~12%로 건조된 판재를 고르고, 나뭇결 방향을 번갈아 배치해 넓은 상판으로 붙입니다. 휨을 줄이기 위한 과정입니다.',
+        points:['옹이·갈라짐 확인','결 방향 교차 배치'] },
+      { id:'desk-3', icon:'cut', title:'재단·대패', time:'1일',
+        text:'상판, 다리, 에이프런(상판 아래 가로대)을 도면 치수대로 자르고 대패로 평면과 직각, 두께를 정확히 맞춥니다.',
+        points:['수압대패로 기준면','자동대패로 두께 맞춤'] },
+      { id:'desk-4', icon:'joint', title:'결합부 가공', time:'1~2일',
+        text:'다리와 에이프런은 장부맞춤으로 단단히 연결합니다. 상판 고정용 8자 철물 자리도 이때 파 둡니다.',
+        points:['장부(tenon)·장부구멍(mortise)','8자 철물 홈'] },
+      { id:'desk-5', icon:'sand', title:'샌딩', time:'반나절',
+        text:'#120부터 #240까지 단계적으로 연마합니다. 넓은 상판은 샌더로, 모서리는 손으로 부드럽게 다듬습니다.',
+        points:['#120 → #180 → #240'] },
+      { id:'desk-6', icon:'build', title:'조립', time:'1일',
+        text:'다리 프레임을 먼저 접착·클램핑하고 직각을 확인합니다. 상판은 나무가 계절마다 늘고 줄 수 있도록 여유를 두고 고정합니다.',
+        points:['가조립 후 본조립','대각선 길이로 직각 확인'] },
+      { id:'desk-7', icon:'finish', title:'마감·검수', time:'2~3일',
+        text:'자주 손이 닿는 상판은 하드왁스오일을 2~3회 바르고 충분히 건조합니다. 수평과 흔들림을 검사한 뒤 포장합니다.',
+        points:['하드왁스오일 2~3회','수평·흔들림 검사'] }
+    ]
+  },
+  chair: {
+    name: '의자', icon: 'chair', wood: '애쉬', days: '약 2주', steps_note: '7단계',
+    steps: [
+      { id:'chair-1', icon:'design', title:'설계·형판 제작', time:'2일',
+        text:'좌면 높이 430~450mm, 등받이 각도 100~105°를 기준으로 설계하고, 곡선 부재는 실물 크기 형판(템플릿)으로 만듭니다.',
+        points:['실물 크기 형판','앉는 사람 체형 반영'] },
+      { id:'chair-2', icon:'cut', title:'재단', time:'1일',
+        text:'형판을 대고 밴드쏘로 다리와 등받이 부재를 따냅니다. 결이 곡선을 따라가도록 부재를 배치해 강도를 확보합니다.',
+        points:['밴드쏘 곡선 재단','결 방향 고려'] },
+      { id:'chair-3', icon:'carve', title:'곡면 가공', time:'2일',
+        text:'좌면을 엉덩이 모양에 맞게 오목하게 파내고 등받이 곡선을 다듬습니다. 앉았을 때 편안함이 이 단계에서 결정됩니다.',
+        points:['좌면 파내기','스포크셰이브 정형'] },
+      { id:'chair-4', icon:'joint', title:'결합부 가공', time:'2일',
+        text:'의자는 체중과 흔들림을 계속 받기 때문에 장부맞춤에 가로대(스트레처)를 더해 보강합니다. 각도가 있는 결합은 지그로 정밀하게 가공합니다.',
+        points:['각도 장부맞춤','스트레처 보강'] },
+      { id:'chair-5', icon:'sand', title:'샌딩', time:'1일',
+        text:'몸이 직접 닿는 좌면과 등받이, 팔걸이를 특히 곱게 연마합니다.',
+        points:['곡면 손 샌딩','#320까지 마무리'] },
+      { id:'chair-6', icon:'build', title:'조립', time:'1일',
+        text:'앞 프레임과 뒤 프레임을 각각 조립한 뒤 좌우를 연결합니다. 네 다리가 바닥에 고르게 닿도록 맞춥니다.',
+        points:['앞·뒤 프레임 → 좌우 연결','네 다리 수평 맞춤'] },
+      { id:'chair-7', icon:'finish', title:'마감·하중 검사', time:'2일',
+        text:'천연오일로 마감하고, 직접 앉아 흔들림과 삐걱임을 점검합니다. 바닥 보호 패드를 붙여 마무리합니다.',
+        points:['오일 마감','하중·삐걱임 검사'] }
+    ]
+  },
+  shelf: {
+    name: '책장', icon: 'shelf', wood: '월넛', days: '약 10일', steps_note: '7단계',
+    steps: [
+      { id:'shelf-1', icon:'design', title:'설계', time:'1일',
+        text:'꽂을 책 크기에 맞춰 선반 간격(250~350mm)을 정합니다. 선반이 처지지 않도록 한 칸 폭은 800mm 이하로 설계합니다.',
+        points:['선반 간격·개수','처짐 고려한 폭'] },
+      { id:'shelf-2', icon:'wood', title:'판재 집성·재단', time:'1~2일',
+        text:'측판, 선반, 천판, 지판을 재단합니다. 좌우 측판은 나뭇결이 한 쌍으로 이어지도록 맞춰 고릅니다.',
+        points:['측판 결 맞춤','정재단'] },
+      { id:'shelf-3', icon:'joint', title:'결합부 가공', time:'1일',
+        text:'고정 선반이 들어갈 홈(다도)을 파고, 높이를 바꿀 수 있는 선반용 핀 구멍을 일정 간격으로 뚫습니다.',
+        points:['다도 홈','선반핀 구멍 지그 천공'] },
+      { id:'shelf-4', icon:'panel', title:'뒤판 가공', time:'반나절',
+        text:'뒤판이 끼워질 턱(라벳)을 가공합니다. 뒤판은 책장 전체의 직각과 흔들림을 잡아주는 중요한 부재입니다.',
+        points:['라벳 가공','뒤판 재단'] },
+      { id:'shelf-5', icon:'sand', title:'샌딩', time:'1일',
+        text:'눈에 잘 띄는 선반 앞면과 측판 바깥면을 중점으로 연마합니다.',
+        points:['#120 → #240'] },
+      { id:'shelf-6', icon:'build', title:'조립', time:'1일',
+        text:'몸통을 조립한 뒤 대각선 길이가 같은지 확인해 직각을 맞추고, 뒤판을 고정합니다.',
+        points:['몸통 조립','대각선 직각 확인 → 뒤판 고정'] },
+      { id:'shelf-7', icon:'finish', title:'마감·검수', time:'2~3일',
+        text:'수성 우레탄으로 마감해 책을 넣고 빼도 닳지 않게 합니다. 넘어짐을 막는 벽 고정 철물을 함께 보내드립니다.',
+        points:['수성 우레탄 마감','전도방지 철물 동봉'] }
+    ]
+  }
+};
+
+/* ── 렌더링 ─────────────────────────────────────── */
+const keys = Object.keys(PROCESS);
+const tabsEl = document.getElementById('tabs');
+const stepsEl = document.getElementById('steps');
+const sumEl = document.getElementById('summary');
+const panel = document.getElementById('panel');
+
+tabsEl.innerHTML = keys.map(k => `
+  <button class="tab" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="false" tabindex="-1" data-key="${k}">
+    ${svg(PROCESS[k].icon, '')}${PROCESS[k].name}
+  </button>`).join('');
+
+function show(key, focus){
+  const d = PROCESS[key];
+  tabsEl.querySelectorAll('.tab').forEach(b => {
+    const on = b.dataset.key === key;
+    b.setAttribute('aria-selected', on);
+    b.tabIndex = on ? 0 : -1;
+    if (on && focus) b.focus();
+  });
+  panel.setAttribute('aria-labelledby', 'tab-' + key);
+  sumEl.innerHTML = `
+    <div><b>대표 목재</b><span>${d.wood}</span></div>
+    <div><b>제작 기간</b><span>${d.days}</span></div>
+    <div><b>공정</b><span>${d.steps.length}단계</span></div>`;
+  stepsEl.innerHTML = d.steps.map((s, i) => `
+    <li class="step">
+      <div class="num" aria-hidden="true">${i + 1}</div>
+      <div class="body">
+        <h3>${i + 1}. ${s.title}</h3>
+        <div class="time">소요 ${s.time}</div>
+        <p>${s.text}</p>
+        <ul>${s.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+      <div class="photo-slot" data-step="${s.id}">
+        ${svg(s.icon, d.name + ' ' + s.title + ' 단계')}
+        <img src="images/${s.id}.jpg" alt="${d.name} ${s.title} 작업 사진" onerror="this.remove()">
+      </div>
+    </li>`).join('');
+  history.replaceState(null, '', '#' + key);
+}
+
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (b) show(b.dataset.key);
+});
+tabsEl.addEventListener('keydown', e => {
+  const i = keys.indexOf(document.activeElement.dataset.key);
+  if (i < 0) return;
+  let n = null;
+  if (e.key === 'ArrowRight') n = (i + 1) % keys.length;
+  if (e.key === 'ArrowLeft')  n = (i - 1 + keys.length) % keys.length;
+  if (e.key === 'Home') n = 0;
+  if (e.key === 'End')  n = keys.length - 1;
+  if (n !== null){ e.preventDefault(); show(keys[n], true); }
+});
+
+show(keys.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'desk');
+</script>
+</body>
+</html>
