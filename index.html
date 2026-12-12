@@ -66,7 +66,19 @@
        justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
   .contact h2{color:#fff;margin:0 0 6px}
   .contact p{margin:0;color:#d9c7b3}
-  .btn{background:var(--wood-light);color:var(--wood-dark);text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700}
+  .btn{background:var(--wood-light);color:var(--wood-dark);text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .contact form{flex:1 1 420px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .contact label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#e6d6c4}
+  .contact .full{grid-column:1/-1}
+  .contact input,.contact select,.contact textarea{font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;
+       border:1px solid #6d5040;background:#fffaf4;color:var(--ink);width:100%}
+  .contact textarea{min-height:110px;resize:vertical}
+  .contact input:focus,.contact select:focus,.contact textarea:focus{outline:3px solid var(--wood-light);outline-offset:1px}
+  .contact .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .contact .row{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .contact .msg{font-size:14px}
+  .contact .msg.ok{color:#cfe8c0}.contact .msg.err{color:#ffc9b8}
   footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
 
   @media (max-width:760px){
@@ -76,6 +88,8 @@
     ol.steps::before{left:21px}
     .photo-slot{grid-column:2;aspect-ratio:16/9}
     .summary,.grid3{grid-template-columns:1fr}
+    .contact{padding:22px}
+    .contact form{grid-template-columns:1fr;flex-basis:100%}
   }
 </style>
 </head>
@@ -122,8 +136,31 @@
         <h2>맞춤 가구 주문 문의</h2>
         <p>공간 치수와 원하는 목재를 알려주시면 도면과 견적을 보내드립니다.</p>
       </div>
-      <!-- 실제 연락처로 바꾸세요 -->
-      <a class="btn" href="mailto:hello@example.com">문의하기</a>
+      <form id="inquiryForm" novalidate>
+        <label>이름
+          <input name="name" required maxlength="50" autocomplete="name">
+        </label>
+        <label>연락처 (전화 또는 이메일)
+          <input name="contact" required minlength="3" maxlength="100" autocomplete="tel">
+        </label>
+        <label class="full">원하는 가구
+          <select name="item" required>
+            <option value="책상">책상</option>
+            <option value="의자">의자</option>
+            <option value="책장">책장</option>
+            <option value="기타">기타</option>
+          </select>
+        </label>
+        <label class="full">문의 내용
+          <textarea name="message" maxlength="2000" placeholder="예) 폭 1200mm 책상, 오크 원목, 서랍 1개 원해요"></textarea>
+        </label>
+        <!-- 스팸 로봇 걸러내기용 숨은 칸: 사람은 보이지 않아 비워 둔다 -->
+        <label class="hp" aria-hidden="true">웹사이트<input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="row">
+          <button class="btn" type="submit">문의 보내기</button>
+          <span class="msg" id="inquiryMsg" role="status" aria-live="polite"></span>
+        </div>
+      </form>
     </div>
   </section>
 </main>
@@ -288,6 +325,36 @@ tabsEl.addEventListener('keydown', e => {
 });
 
 show(keys.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'desk');
+
+/* ── 문의 보내기: /api/inquiry (Vercel 함수) → 수파베이스 ── */
+const form = document.getElementById('inquiryForm');
+const msg = document.getElementById('inquiryMsg');
+// 보고 있던 가구 탭을 "원하는 가구" 기본값으로
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (b) form.item.value = PROCESS[b.dataset.key].name;
+});
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  msg.className = 'msg'; msg.textContent = '';
+  const data = Object.fromEntries(new FormData(form));
+  if (!data.name.trim() || data.contact.trim().length < 3) {
+    msg.className = 'msg err'; msg.textContent = '이름과 연락처를 적어 주세요.'; return;
+  }
+  const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = '보내는 중…';
+  try {
+    const r = await fetch('/api/inquiry', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || '전송 실패');
+    form.reset();
+    msg.className = 'msg ok'; msg.textContent = '문의가 접수되었습니다. 곧 연락드릴게요!';
+  } catch (err) {
+    msg.className = 'msg err'; msg.textContent = err.message + ' — 잠시 후 다시 시도해 주세요.';
+  } finally {
+    btn.disabled = false; btn.textContent = '문의 보내기';
+  }
+});
 </script>
 </body>
 </html>
